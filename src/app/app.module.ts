@@ -3,10 +3,12 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { TreeDisplayComponent } from './tree-display/tree-display.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    TreeDisplayComponent
   ],
   imports: [
     BrowserModule,

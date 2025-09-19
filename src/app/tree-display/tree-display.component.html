@@ -1,0 +1,23 @@
+<div class="tree-container">
+  <ul>
+    <li>
+      a
+      <ul>
+        <ng-container *ngFor="let node of getChildren('a')">
+          <ng-template [ngTemplateOutlet]="renderNode" [ngTemplateOutletContext]="{ node: node }"></ng-template>
+        </ng-container>
+      </ul>
+    </li>
+  </ul>
+
+  <ng-template #renderNode let-node="node">
+    <li>
+      {{ node }}
+      <ul *ngIf="getChildren(node).length > 0">
+        <ng-container *ngFor="let child of getChildren(node)">
+          <ng-template [ngTemplateOutlet]="renderNode" [ngTemplateOutletContext]="{ node: child }"></ng-template>
+        </ng-container>
+      </ul>
+    </li>
+  </ng-template>
+</div>
